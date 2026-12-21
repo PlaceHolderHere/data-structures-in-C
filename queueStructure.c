@@ -84,6 +84,7 @@ int peakQueue(struct queue queueStruct){
     // Error if you atempt to access a freed queue
     if (queueStruct.queueSize == -1){
         printf("Error! The queue you are atempting to access has been freed from memory.\n");
+        return -1;
     }
     else{
         return queueStruct.queuePointer[queueStruct.queueStartIndex];
