@@ -1,2 +1,3 @@
-*.exe
+*.exes
 builds/
+template.c

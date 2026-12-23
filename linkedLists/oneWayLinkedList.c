@@ -1,0 +1,63 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdbool.h>
+
+// Structs
+typedef struct Node{     
+    int value;     
+    struct Node* next; 
+} Node; 
+
+// Function Headers
+Node* build(int value);
+int get(int index, Node* node);
+int peak(Node* node);
+bool insert(int index, int value, Node* node);
+bool delete(int index, Node* node);
+void destroy(Node** node);
+
+// Main
+int main(){
+    Node* linkedList = build(5);
+
+    // Resource Cleanup
+    destroy(&linkedList);
+}
+
+// Function Bodies
+Node* build(int value){ 
+    Node* node = malloc(sizeof(int) + sizeof(Node*));
+    node->value = value;
+    node->next = NULL;
+    return node;
+}
+
+// int get(int index, Node* node){
+
+// }
+
+// int peak(Node* node){
+
+// }
+
+// bool insert(int index, int value, Node* node){
+
+// }
+
+// bool add(int value, Node* node){
+
+// }
+
+// bool remove(int index, Node* node){
+
+// }
+
+void destroy(Node** node){
+    if (node == NULL || *node == NULL){
+        return;
+        
+    }
+    destroy(&((*node)->next));
+    free(*node);
+    *node = NULL;
+}
