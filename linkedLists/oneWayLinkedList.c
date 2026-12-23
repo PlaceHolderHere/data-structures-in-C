@@ -9,9 +9,8 @@ typedef struct Node{
 } Node; 
 
 // Function Headers
-Node* build(int value);
+Node* build(int length);
 int get(int index, Node* node);
-int peak(Node* node);
 bool insert(int index, int value, Node* node);
 bool delete(int index, Node* node);
 void destroy(Node** node);
@@ -25,18 +24,20 @@ int main(){
 }
 
 // Function Bodies
-Node* build(int value){ 
-    Node* node = (Node*)malloc(sizeof(int) + sizeof(Node*));
-    node->value = value;
-    node->next = NULL;
-    return node;
+Node* build(int length){ 
+    Node* head = (Node*)malloc(sizeof(int) + sizeof(Node*));
+    head->value = 0;
+    head->next = NULL;
+
+    length -= 1;
+    for (int i = 0; i < length; i++){
+        insert(0, 0, head);
+    }
+
+    return head;
 }
 
 // int get(int index, Node* node){
-
-// }
-
-// int peak(Node* node){
 
 // }
 
