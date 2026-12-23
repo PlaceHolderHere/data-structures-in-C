@@ -37,9 +37,19 @@ Node* build(int length){
     return head;
 }
 
-// int get(int index, Node* node){
+int get(int index, Node* node){
+    Node* tempNode = node;
+    for (int i = index; i > 0; i--){
+        if (tempNode->next == NULL){
+            return -1;
+        }
+        else{
+            tempNode = tempNode->next;
+        }
+    }
 
-// }
+    return tempNode->value;
+}
 
 bool insert(int index, int value, Node* node){
     if (index == 0 || node->next == NULL){
@@ -54,10 +64,6 @@ bool insert(int index, int value, Node* node){
     }
     return false;
 }
-
-// bool add(int value, Node* node){
-
-// }
 
 // bool remove(int index, Node* node){
 
