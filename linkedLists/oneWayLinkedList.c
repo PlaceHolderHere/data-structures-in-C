@@ -14,11 +14,16 @@ int get(int index, Node* node);
 bool insert(int index, int value, Node* node);
 bool delete(int index, Node* node);
 void destroy(Node** node);
+bool set(int index, int value, Node* head);
 
 // Main
 int main(){
     Node* linkedList = build(5);
 
+    // Testing Set
+    set(2, 20, linkedList);
+    printf("%d\n", get(2, linkedList));
+    
     // Resource Cleanup
     destroy(&linkedList);
 }
@@ -49,6 +54,21 @@ int get(int index, Node* node){
     }
 
     return tempNode->value;
+}
+
+bool set(int index, int value, Node* head){
+    Node* tempNode = head;
+    for (int i = index; i > 0; i--){
+        if (tempNode->next == NULL){
+            return false;
+        }
+        else{
+            tempNode = tempNode->next;
+        }
+    }
+
+    tempNode -> value = value;
+    return true;
 }
 
 bool insert(int index, int value, Node* node){
