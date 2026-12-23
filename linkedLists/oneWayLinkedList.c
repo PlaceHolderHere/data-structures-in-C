@@ -26,7 +26,7 @@ int main(){
 
 // Function Bodies
 Node* build(int value){ 
-    Node* node = malloc(sizeof(int) + sizeof(Node*));
+    Node* node = (Node*)malloc(sizeof(int) + sizeof(Node*));
     node->value = value;
     node->next = NULL;
     return node;
@@ -40,9 +40,19 @@ Node* build(int value){
 
 // }
 
-// bool insert(int index, int value, Node* node){
-
-// }
+bool insert(int index, int value, Node* node){
+    if (index == 0 || node->next == NULL){
+        Node* temp_node = (Node*)(malloc(sizeof(int) + sizeof(Node*)));
+        temp_node -> value = value;
+        temp_node -> next = node->next;
+        node->next = temp_node;
+        return true;
+    }
+    else{
+        insert(index - 1, value, node->next);
+    }
+    return false;
+}
 
 // bool add(int value, Node* node){
 
