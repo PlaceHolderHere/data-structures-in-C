@@ -10,6 +10,7 @@ typedef struct Node{
 
 // Function Headers
 Node* build(int length);
+void printList(Node* head);
 int get(int index, Node* node);
 bool insert(int index, int value, Node* node);
 bool delete(int index, Node* head);
@@ -19,6 +20,7 @@ bool set(int index, int value, Node* head);
 // Main
 int main(){
     Node* linkedList = build(5);
+    printList(linkedList);
 
     // testing set() Values
     set(1, 10, linkedList);
@@ -27,12 +29,14 @@ int main(){
     set(4, 40, linkedList);
     set(5, 50, linkedList);
 
+    printList(linkedList);
+
     // testing get()
     printf("%d\n", get(2, linkedList));
 
     // testing delete()
     delete(2, linkedList);
-    printf("%d\n", get(2, linkedList));
+    printList(linkedList);
 
     // Resource Cleanup
     destroy(&linkedList);
@@ -50,6 +54,22 @@ Node* build(int length){
     }
 
     return head;
+}
+
+void printList(Node* head){
+    Node* currentNode = head;
+    int index = 0;
+    printf("------------------------------\n");
+    do{
+        printf("(Index %d: [%d])\n", index, currentNode->value);
+        printf("%5s\n", "↓");
+        index++;
+        currentNode = currentNode->next;
+    }while (currentNode->next != NULL);
+    printf("(Index %d: [%d])\n", index, currentNode->value);
+    printf("%5s\n", "↓");
+    printf("**END OF LIST**\n");
+    printf("------------------------------\n");
 }
 
 int get(int index, Node* node){
