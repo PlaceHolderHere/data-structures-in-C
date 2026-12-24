@@ -12,7 +12,7 @@ typedef struct Node{
 Node* build(int length);
 int get(int index, Node* node);
 bool insert(int index, int value, Node* node);
-bool delete(int index, Node* node);
+bool delete(int index, Node* head);
 void destroy(Node** node);
 bool set(int index, int value, Node* head);
 
@@ -20,10 +20,20 @@ bool set(int index, int value, Node* head);
 int main(){
     Node* linkedList = build(5);
 
-    // Testing Set
+    // testing set() Values
+    set(1, 10, linkedList);
     set(2, 20, linkedList);
+    set(3, 30, linkedList);
+    set(4, 40, linkedList);
+    set(5, 50, linkedList);
+
+    // testing get()
     printf("%d\n", get(2, linkedList));
-    
+
+    // testing delete()
+    delete(2, linkedList);
+    printf("%d\n", get(2, linkedList));
+
     // Resource Cleanup
     destroy(&linkedList);
 }
@@ -85,9 +95,23 @@ bool insert(int index, int value, Node* node){
     return false;
 }
 
-// bool remove(int index, Node* node){
+bool delete(int index, Node* head){
+    Node* prevNode = NULL;
+    Node* tempNode = head;
+    for (int i = index; i > 0; i--){
+        if (tempNode->next == NULL){
+            return false;
+        }
+        else{
+            prevNode = tempNode; 
+            tempNode = tempNode->next;
+        }
+    }
 
-// }
+    prevNode->next = tempNode->next;
+    free(tempNode);
+    return true;
+}
 
 void destroy(Node** node){
     if (node == NULL || *node == NULL){
