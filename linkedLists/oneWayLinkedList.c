@@ -12,7 +12,7 @@ typedef struct Node{
 Node* build(int length);
 void printList(Node* head);
 int get(int index, Node* node);
-bool insert(int index, int value, Node* node);
+int insert(int index, int value, Node* head);
 bool delete(int index, Node* head);
 void destroy(Node** node);
 bool set(int index, int value, Node* head);
@@ -34,6 +34,7 @@ int main(){
     // Testing insert()
     printf("====== TESTING INSERT ======\n");
     insert(3, 50, linkedList);
+    printf("Inserting 50 at index: 3\n");
     printList(linkedList);
 
     // testing get()
@@ -110,18 +111,22 @@ bool set(int index, int value, Node* head){
     return true;
 }
 
-bool insert(int index, int value, Node* node){
-    if (index == 0 || node->next == NULL){
-        Node* temp_node = (Node*)(malloc(sizeof(int) + sizeof(Node*)));
-        temp_node -> value = value;
-        temp_node -> next = node->next;
-        node->next = temp_node;
-        return true;
+int insert(int index, int value, Node* head){
+    Node* currentNode = head;
+    Node* newNode = (Node*)(malloc(sizeof(int) + sizeof(Node*)));
+    newNode -> value = value;
+    for (int i = index; i > 1; i--){
+        if (currentNode->next == NULL){
+            newNode -> next = currentNode -> next;
+            currentNode -> next = newNode;
+            return index - i;
+        }
+
+        currentNode = currentNode->next;
     }
-    else{
-        insert(index - 1, value, node->next);
-    }
-    return false;
+    newNode -> next = currentNode -> next;
+    currentNode -> next = newNode;
+    return index;
 }
 
 bool delete(int index, Node* head){
