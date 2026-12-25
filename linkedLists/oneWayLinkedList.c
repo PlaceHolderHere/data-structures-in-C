@@ -23,18 +23,27 @@ int main(){
     printList(linkedList);
 
     // testing set() Values
+    printf("====== TESTING SET ======\n");
+    set(0, 0, linkedList);
     set(1, 10, linkedList);
     set(2, 20, linkedList);
     set(3, 30, linkedList);
     set(4, 40, linkedList);
-    set(5, 50, linkedList);
+    printList(linkedList);
 
+    // Testing insert()
+    printf("====== TESTING INSERT ======\n");
+    insert(3, 50, linkedList);
     printList(linkedList);
 
     // testing get()
-    printf("%d\n", get(2, linkedList));
+    printf("====== TESTING GET ======\n");
+    printf("Value at index 2: %d\n", get(2, linkedList));
+    printList(linkedList);
 
     // testing delete()
+    printf("====== TESTING DELETE ======\n");
+    printf("Deleting index 2\n");
     delete(2, linkedList);
     printList(linkedList);
 
