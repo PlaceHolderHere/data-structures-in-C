@@ -16,6 +16,7 @@ int insert(int index, int value, Node* head);
 bool delete(int index, Node* head);
 void destroy(Node** node);
 bool set(int index, int value, Node* head);
+void reverse(Node** head);
 
 // Main
 int main(){
@@ -46,6 +47,11 @@ int main(){
     printf("====== TESTING DELETE ======\n");
     printf("Deleting index 2\n");
     delete(2, linkedList);
+    printList(linkedList);
+
+    // testing reverse()
+    printf("====== TESTING REVERSING A LINKED LIST =====\n");
+    reverse(&linkedList);
     printList(linkedList);
 
     // Resource Cleanup
@@ -155,4 +161,19 @@ void destroy(Node** node){
     destroy(&((*node)->next));
     free(*node);
     *node = NULL;
+}
+
+void reverse(Node** head){
+    Node* prevNode = NULL;
+    Node* currentNode = *head;
+    Node* nextNode = currentNode->next;
+
+    while (nextNode != NULL){
+        nextNode = currentNode->next;
+        currentNode->next = prevNode;
+        prevNode = currentNode;
+        currentNode = nextNode;
+    }
+    
+    *head = prevNode;
 }
